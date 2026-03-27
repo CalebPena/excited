@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>:o!!!</title>
+<style>
+  #content { font-family: Arial, sans-serif; letter-spacing: -2px; }
+</style>
+</head>
+<body>
+<p id="content">😮</p>
+<div id="sentinel"></div>
+<script>
+  const content = document.getElementById('content');
+  const sentinel = document.getElementById('sentinel');
+
+  function addBangs() {
+    content.textContent += '! '.repeat(1000000);
+  }
+
+  // Fill the page initially
+  while (document.body.scrollHeight <= window.innerHeight) {
+    addBangs();
+  }
+
+  window.addEventListener('scroll', () => {
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
+      addBangs();
+    }
+  });
+</script>
+</body>
+</html>
